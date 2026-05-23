@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Animated Rose</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#0f0f0f,#1a1a1a);
+    overflow:hidden;
+    font-family:cursive;
+}
+
+.container{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+.flower{
+    position:relative;
+    width:200px;
+    height:200px;
+}
+
+.petal{
+    position:absolute;
+    width:90px;
+    height:90px;
+    background:#ff004f;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform-origin:center;
+    box-shadow:0 0 20px #ff004f;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        box-shadow:0 0 15px #ff004f;
+    }
+    to{
+        box-shadow:0 0 35px #ff4f8b;
+    }
+}
+
+.p1{ transform:translate(-50%,-50%) rotate(0deg) translateY(-45px);}
+.p2{ transform:translate(-50%,-50%) rotate(45deg) translateY(-45px);}
+.p3{ transform:translate(-50%,-50%) rotate(90deg) translateY(-45px);}
+.p4{ transform:translate(-50%,-50%) rotate(135deg) translateY(-45px);}
+.p5{ transform:translate(-50%,-50%) rotate(180deg) translateY(-45px);}
+.p6{ transform:translate(-50%,-50%) rotate(225deg) translateY(-45px);}
+.p7{ transform:translate(-50%,-50%) rotate(270deg) translateY(-45px);}
+.p8{ transform:translate(-50%,-50%) rotate(315deg) translateY(-45px);}
+
+.center{
+    position:absolute;
+    width:60px;
+    height:60px;
+    background:gold;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 25px gold;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+    50%{
+        transform:translate(-50%,-50%) scale(1.15);
+    }
+}
+
+.stem{
+    position:absolute;
+    width:12px;
+    height:260px;
+    background:linear-gradient(green,#145214);
+    top:150px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+}
+
+.leaf{
+    position:absolute;
+    width:70px;
+    height:35px;
+    background:green;
+    border-radius:70px 0;
+}
+
+.leaf1{
+    top:240px;
+    left:45%;
+    transform:rotate(-35deg);
+}
+
+.leaf2{
+    top:290px;
+    left:52%;
+    transform:rotate(145deg);
+}
+
+.message{
+    position:absolute;
+    bottom:-140px;
+    color:white;
+    font-size:35px;
+    text-shadow:0 0 10px pink;
+    animation:textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow{
+    from{
+        text-shadow:0 0 10px pink;
+    }
+    to{
+        text-shadow:0 0 25px #ff66b2;
+    }
+}
+
+/* قلوب طايرة */
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    font-size:22px;
+    animation:fly 6s linear infinite;
+    opacity:0;
+}
+
+@keyframes fly{
+    0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px) scale(1.5);
+        opacity:0;
+    }
+}
+
+.h1{ left:20%; animation-delay:0s; }
+.h2{ left:35%; animation-delay:2s; }
+.h3{ left:50%; animation-delay:4s; }
+.h4{ left:65%; animation-delay:1s; }
+.h5{ left:80%; animation-delay:3s; }
+
+</style>
+</head>
+
+<body>
+
+<div class="heart h1">❤️</div>
+<div class="heart h2">❤️</div>
+<div class="heart h3">❤️</div>
+<div class="heart h4">❤️</div>
+<div class="heart h5">❤️</div>
+
+<div class="container">
+
+    <div class="flower">
+
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+
+        <div class="center"></div>
+
+        <div class="stem"></div>
+
+        <div class="leaf leaf1"></div>
+        <div class="leaf leaf2"></div>
+
+    </div>
+
+    <div class="message">
+    🥺❤️ تقبليها مني يا رنا 
+    </div>
+
+</div>
+
+</body>
+</html>
