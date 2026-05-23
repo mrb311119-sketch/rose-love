@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Semsema ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#c0392b;--rose-light:#e74c3c;--rose-glow:#ff6b6b;
+  --deep:#07000d;--wine:#4a0010;
+  --pink:#ff9db8;--soft-pink:#ffd6e0;
+}
+body{background:var(--deep);min-height:100vh;overflow-x:hidden;font-family:'Cormorant Garamond',serif;cursor:default}
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.scene{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem}
+.glass{
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,150,170,0.14);
+  border-radius:28px;
+  box-shadow:0 0 70px rgba(192,57,43,0.13),0 0 140px rgba(192,57,43,0.06),inset 0 1px 0 rgba(255,255,255,0.06);
+  padding:3.5rem 4rem;max-width:700px;width:100%;text-align:center;
+  animation:fadeUp 1.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulseGlow{
+  0%,100%{filter:drop-shadow(0 0 10px rgba(255,100,100,0.45)) drop-shadow(0 0 24px rgba(192,57,43,0.35))}
+  50%{filter:drop-shadow(0 0 20px rgba(255,100,100,0.75)) drop-shadow(0 0 48px rgba(192,57,43,0.55))}
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes bloomIn{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.rose-wrap{
+  display:flex;justify-content:center;margin-bottom:2.5rem;
+  animation:bloomIn 2s cubic-bezier(0.34,1.56,0.64,1) 0.4s both,float 4s ease-in-out 2.4s infinite;
+}
+.rose-svg{width:160px;height:200px;animation:pulseGlow 3s ease-in-out 2.4s infinite}
+.eyebrow{
+  font-size:0.8rem;font-weight:300;letter-spacing:0.38em;text-transform:uppercase;
+  color:rgba(255,180,180,0.45);margin-bottom:1.2rem;
+  animation:fadeIn 2s 1.2s both;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,5vw,3.1rem);font-weight:700;
+  color:#fff;line-height:1.25;margin-bottom:1rem;
+  animation:fadeIn 2s 1.5s both;
+  text-shadow:0 0 40px rgba(255,100,100,0.3);
+}
+h1 em{color:var(--rose-glow);font-style:italic}
+.divider{
+  width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,130,130,0.5),transparent);
+  margin:0 auto 2.5rem;animation:fadeIn 2s 1.7s both;
+}
+.subtitle{
+  font-size:clamp(1rem,2.5vw,1.25rem);font-weight:300;font-style:italic;
+  color:rgba(255,220,220,0.72);line-height:1.85;margin-bottom:2.8rem;
+  animation:fadeIn 2s 1.9s both;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:1rem 2.6rem;border:1px solid rgba(255,130,130,0.35);
+  background:rgba(192,57,43,0.15);color:#fff;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;
+  border-radius:50px;cursor:pointer;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  animation:fadeIn 2s 2.3s both;position:relative;overflow:hidden;
+}
+.btn:before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(255,100,100,0.2),transparent 70%);
+  opacity:0;transition:opacity 0.4s;
+}
+.btn:hover{
+  background:rgba(192,57,43,0.32);border-color:rgba(255,130,130,0.65);
+  transform:scale(1.04);
+  box-shadow:0 0 32px rgba(255,100,100,0.22),0 0 64px rgba(192,57,43,0.12);
+}
+.btn:hover:before{opacity:1}
+.btn:active{transform:scale(0.97)}
+.btn:disabled{cursor:default;transform:none}
+#love-msg{
+  display:none;margin-top:2.4rem;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,3.5vw,2rem);font-style:italic;
+  color:#fff;text-shadow:0 0 30px rgba(255,100,100,0.55);
+}
+#love-msg.show{display:block;animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both}
+.heart-burst{position:fixed;pointer-events:none;z-index:999;user-select:none}
+@keyframes burstHeart{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(0)}
+  20%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1.3)}
+  100%{opacity:0;transform:translate(var(--tx2),var(--ty2)) scale(0.5)}
+}
+.floating-heart{position:fixed;pointer-events:none;z-index:5;user-select:none;opacity:0;color:rgba(255,100,120,0.55)}
+@keyframes floatHeart{
+  0%{opacity:0;transform:translateY(0) scale(0.5) rotate(0)}
+  10%{opacity:0.65}
+  90%{opacity:0.25}
+  100%{opacity:0;transform:translateY(-100vh) scale(1.1) rotate(25deg)}
+}
+@media(max-width:600px){
+  .glass{padding:2.5rem 1.6rem}
+  .rose-svg{width:120px;height:150px}
+}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="scene">
+  <div class="glass">
+    <div class="rose-wrap">
+      <svg class="rose-svg" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="r1" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#ff8fa3"/><stop offset="55%" stop-color="#c0392b"/><stop offset="100%" stop-color="#6b0f1a"/></radialGradient>
+          <radialGradient id="r2" cx="40%" cy="40%" r="55%"><stop offset="0%" stop-color="#ffb3c1"/><stop offset="50%" stop-color="#e74c3c"/><stop offset="100%" stop-color="#7d0a0a"/></radialGradient>
+          <radialGradient id="r3" cx="55%" cy="55%" r="50%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#c0392b"/><stop offset="100%" stop-color="#4a0010"/></radialGradient>
+          <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2d5a27"/><stop offset="100%" stop-color="#0d2b0a"/></radialGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- stem -->
+        <path d="M80 178 Q76 158 74 142 Q71 122 76 112" stroke="#1a5c14" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <!-- leaves -->
+        <path d="M75 148 Q60 136 55 122 Q66 127 76 140" fill="url(#gl)" opacity="0.9"/>
+        <path d="M74 132 Q89 119 96 105 Q86 117 74 128" fill="url(#gl)" opacity="0.85"/>
+        <!-- outer petals -->
+        <ellipse cx="80" cy="115" rx="29" ry="22" fill="url(#r3)" transform="rotate(-15 80 115)" opacity="0.86"/>
+        <ellipse cx="80" cy="115" rx="29" ry="22" fill="url(#r3)" transform="rotate(15 80 115)" opacity="0.86"/>
+        <ellipse cx="80" cy="115" rx="27" ry="20" fill="url(#r3)" transform="rotate(48 80 115)" opacity="0.82"/>
+        <ellipse cx="80" cy="115" rx="27" ry="20" fill="url(#r3)" transform="rotate(-48 80 115)" opacity="0.82"/>
+        <!-- mid petals -->
+        <ellipse cx="80" cy="108" rx="23" ry="18" fill="url(#r2)" transform="rotate(-10 80 108)" opacity="0.92"/>
+        <ellipse cx="80" cy="108" rx="23" ry="18" fill="url(#r2)" transform="rotate(32 80 108)" opacity="0.92"/>
+        <ellipse cx="80" cy="108" rx="22" ry="17" fill="url(#r2)" transform="rotate(-52 80 108)" opacity="0.9"/>
+        <ellipse cx="80" cy="108" rx="21" ry="16" fill="url(#r2)" transform="rotate(72 80 108)" opacity="0.87"/>
+        <!-- inner petals -->
+        <ellipse cx="80" cy="102" rx="18" ry="14" fill="url(#r1)" transform="rotate(0 80 102)" opacity="0.96"/>
+        <ellipse cx="80" cy="102" rx="18" ry="14" fill="url(#r1)" transform="rotate(42 80 102)" opacity="0.93"/>
+        <ellipse cx="80" cy="102" rx="17" ry="13" fill="url(#r1)" transform="rotate(-42 80 102)" opacity="0.93"/>
+        <ellipse cx="80" cy="102" rx="16" ry="12" fill="url(#r1)" transform="rotate(84 80 102)" opacity="0.9"/>
+        <!-- bud center -->
+        <ellipse cx="80" cy="99" rx="11" ry="9" fill="#ff8fa3" opacity="0.96" filter="url(#glow)"/>
+        <ellipse cx="80" cy="99" rx="7" ry="5.5" fill="#ffb3c1"/>
+        <ellipse cx="78" cy="98" rx="3" ry="2.2" fill="rgba(255,255,255,0.52)"/>
+        <!-- sheen highlights -->
+        <ellipse cx="71" cy="106" rx="5" ry="3" fill="rgba(255,200,200,0.22)" transform="rotate(-22 71 106)"/>
+        <ellipse cx="91" cy="108" rx="4" ry="2.5" fill="rgba(255,200,200,0.18)" transform="rotate(16 91 108)"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">A message from my heart</p>
+    <h1>I'm sorry, my little<br/><em>Semsema ❤️</em></h1>
+    <div class="divider"></div>
+    <p class="subtitle">I never meant to hurt you.<br/>You're the most precious person in my life.</p>
+    <button class="btn" id="forgiveBtn" onclick="onForgive(this)">Will you forgive me? 🥺</button>
+    <div id="love-msg">I love you so much ❤️</div>
+  </div>
+</div>
+
+<script>
+/* ── Canvas: stars + ambient glow ── */
+const cvs=document.getElementById('canvas');
+const ctx=cvs.getContext('2d');
+let W,H,stars=[],glows=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;init()}
+function init(){
+  stars=Array.from({length:240},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    r:Math.random()*1.4+0.25,
+    a:Math.random(),da:(Math.random()-0.5)*0.007,
+    vy:Math.random()*0.12+0.03
+  }));
+  glows=[
+    {x:W*0.2,y:H*0.3,r:220,hue:'160,20,60',a:0.05},
+    {x:W*0.8,y:H*0.6,r:200,hue:'120,10,50',a:0.045},
+    {x:W*0.5,y:H*0.8,r:180,hue:'180,30,70',a:0.04}
+  ];
+}
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.8);
+  bg.addColorStop(0,'#160010');bg.addColorStop(0.5,'#0c0008');bg.addColorStop(1,'#040003');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  glows.forEach(g=>{
+    const gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,g.r);
+    gr.addColorStop(0,`rgba(${g.hue},${g.a})`);gr.addColorStop(1,'transparent');
+    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  });
+  stars.forEach(s=>{
+    s.a+=s.da;if(s.a<0||s.a>1)s.da*=-1;
+    s.y-=s.vy;if(s.y<0){s.y=H;s.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,235,240,${s.a})`;ctx.fill();
+  });
+  requestAnimationFrame(drawFrame);
+}
+window.addEventListener('resize',resize);
+resize();drawFrame();
+
+/* ── Ambient floating hearts ── */
+function spawnHeart(){
+  const el=document.createElement('span');
+  el.className='floating-heart';
+  el.textContent='♥';
+  el.style.cssText=`left:${Math.random()*100}vw;bottom:-2rem;font-size:${Math.random()*12+7}px;animation:floatHeart ${Math.random()*10+13}s linear ${Math.random()*3}s forwards`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),18000);
+}
+setInterval(spawnHeart,2400);
+setTimeout(()=>{for(let i=0;i<4;i++)setTimeout(spawnHeart,i*600)},500);
+
+/* ── Forgive handler ── */
+let done=false;
+function onForgive(btn){
+  if(done)return;done=true;
+  btn.textContent='💖 Thank you, my love';
+  btn.disabled=true;
+  btn.style.cssText+='background:rgba(192,57,43,0.35);border-color:rgba(255,130,130,0.7)';
+  burstHearts();
+  document.getElementById('love-msg').classList.add('show');
+  playTones();
+  for(let i=0;i<30;i++)setTimeout(spawnHeart,i*180);
+}
+
+function burstHearts(){
+  const list=['❤️','💕','💗','💓','💖','💝','🌹','💞','🫀'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const el=document.createElement('span');
+      el.className='heart-burst';
+      el.textContent=list[i%list.length];
+      el.style.left='50vw';el.style.top='50vh';
+      const ang=Math.random()*Math.PI*2;
+      const d1=Math.random()*42+12,d2=Math.random()*78+35;
+      el.style.setProperty('--tx',`calc(${Math.cos(ang)*d1}vw - 50%)`);
+      el.style.setProperty('--ty',`calc(${Math.sin(ang)*d1}vh - 50%)`);
+      el.style.setProperty('--tx2',`calc(${Math.cos(ang)*d2}vw - 50%)`);
+      el.style.setProperty('--ty2',`calc(${Math.sin(ang)*d2}vh - 50%)`);
+      el.style.fontSize=(Math.random()*22+15)+'px';
+      el.style.animation=`burstHeart ${Math.random()*0.7+0.85}s cubic-bezier(0.16,1,0.3,1) forwards`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),2200);
+    },i*38);
+  }
+}
+
+/* ── Gentle pentatonic tones ── */
+function playTones(){
+  try{
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    const scale=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+    const reverb=createReverb(ac);
+    function note(freq,start,dur,vol=0.07){
+      const osc=ac.createOscillator();
+      const gain=ac.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,ac.currentTime+start);
+      gain.gain.setValueAtTime(0,ac.currentTime+start);
+      gain.gain.linearRampToValueAtTime(vol,ac.currentTime+start+0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+start+dur);
+      osc.connect(gain);
+      if(reverb){gain.connect(reverb);reverb.connect(ac.destination)}
+      else gain.connect(ac.destination);
+      osc.start(ac.currentTime+start);
+      osc.stop(ac.currentTime+start+dur+0.1);
+    }
+    const seq=[0,2,4,7,4,2,0,1,3,5,3,1,2,4,6,4,2,0];
+    let t=0;
+    seq.forEach((n,i)=>{
+      note(scale[n],t,0.5,0.065);
+      note(scale[(n+2)%scale.length]*0.5,t,0.65,0.025);
+      t+=0.24;
+    });
+    // second pass higher
+    t+=0.3;
+    seq.forEach((n,i)=>{
+      note(scale[n]*2,t,0.4,0.04);
+      t+=0.22;
+    });
+  }catch(e){}
+}
+function createReverb(ac){
+  try{
+    const buf=ac.createBuffer(2,ac.sampleRate*2.5,ac.sampleRate);
+    for(let ch=0;ch<2;ch++){
+      const d=buf.getChannelData(ch);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+    }
+    const conv=ac.createConvolver();
+    conv.buffer=buf;
+    return conv;
+  }catch(e){return null}
+}
+</script>
+</body>
+</html>
